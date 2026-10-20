@@ -7,9 +7,9 @@ namespace Northwind.Repository.Implementations
 {
     public class EmployeeRepository : IEmployeeRepository
     {
-        private readonly Northwind3Context _context;
+        private readonly NorthwindContext _context;
 
-        public EmployeeRepository(Northwind3Context context)
+        public EmployeeRepository(NorthwindContext context)
         {
             _context = context;
         }

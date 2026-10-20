@@ -96,7 +96,7 @@ namespace Northwind.Provider.Implementations
                 }).ToList() ?? [],
                 UserAccounts = emp.UserAccounts != null ? new UserAccountDetailDto
                 {
-                    Username = u.Username,
+                    Username = u!.Username,
                     Email = u.Email,
                     Role = u.Role,
                     IsActive = u.IsActive,

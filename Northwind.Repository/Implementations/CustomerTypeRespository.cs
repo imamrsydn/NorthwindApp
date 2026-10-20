@@ -9,9 +9,9 @@ namespace Northwind.Repository.Implementations
 {
     public class CustomerTypeRepository : ICustomerTypeRepository
     {
-        private readonly Northwind3Context _context;
+        private readonly NorthwindContext _context;
 
-        public CustomerTypeRepository(Northwind3Context context) { _context = context; }
+        public CustomerTypeRepository(NorthwindContext context) { _context = context; }
         public async Task<List<CustomerDemographic>> GetAllAsync() => await _context.CustomerDemographics.ToListAsync();
         public async Task<CustomerDemographic?> GetByIdAsync(string id) => await _context.CustomerDemographics.FindAsync(id);
         public async Task AddAsync(CustomerDemographic entity) => await _context.CustomerDemographics.AddAsync(entity);

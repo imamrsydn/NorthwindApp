@@ -7,9 +7,9 @@ namespace Northwind.Repository.Implementations
 {
     public class RegionRepository : IRegionRepository
     {
-        private readonly Northwind3Context _context;
+        private readonly NorthwindContext _context;
 
-        public RegionRepository(Northwind3Context context)
+        public RegionRepository(NorthwindContext context)
         {
             _context = context;
         }

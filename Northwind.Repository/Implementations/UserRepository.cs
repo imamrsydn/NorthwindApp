@@ -6,9 +6,9 @@ namespace Northwind.Repository.Implementations;
 
 public class UserRepository : IUserRepository
 {
-    private readonly Northwind3Context _context;
+    private readonly NorthwindContext _context;
 
-    public UserRepository(Northwind3Context context)
+    public UserRepository(NorthwindContext context)
     {
         _context = context;
     }

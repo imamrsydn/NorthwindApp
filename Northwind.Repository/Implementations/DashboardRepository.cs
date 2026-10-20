@@ -6,9 +6,9 @@ namespace Northwind.Repository.Implementations
 {
     public class DashboardRepository : IDashboardRepository
     {
-        private readonly Northwind3Context _context;
+        private readonly NorthwindContext _context;
 
-        public DashboardRepository(Northwind3Context context)
+        public DashboardRepository(NorthwindContext context)
         {
             _context = context;
         }

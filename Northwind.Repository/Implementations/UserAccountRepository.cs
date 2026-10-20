@@ -7,9 +7,9 @@ namespace Northwind.Repository.Implementations
 {
     public class UserAccountRepository : IUserAccountRepository
     {
-        private readonly Northwind3Context _context;
+        private readonly NorthwindContext _context;
 
-        public UserAccountRepository(Northwind3Context context) { _context = context; }
+        public UserAccountRepository(NorthwindContext context) { _context = context; }
 
         public async Task<List<UserAccount>> GetAllAccountsAsync(string? username, string? email, bool? isActive)
         {

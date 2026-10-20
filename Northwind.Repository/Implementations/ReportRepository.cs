@@ -6,9 +6,9 @@ namespace Northwind.Repository.Implementations
 {
     public class ReportRepository : IReportRepository
     {
-        private readonly Northwind3Context _context;
+        private readonly NorthwindContext _context;
 
-        public ReportRepository(Northwind3Context context) { _context = context; }
+        public ReportRepository(NorthwindContext context) { _context = context; }
 
         public async Task<List<Tuple<string, int, decimal>>> GetSalesByMonthAsync(int year)
         {

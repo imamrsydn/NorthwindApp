@@ -4,13 +4,13 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Northwind.DbAccess.Models;
 
-public partial class Northwind3Context : DbContext
+public partial class NorthwindContext : DbContext
 {
-    public Northwind3Context()
+    public NorthwindContext()
     {
     }
 
-    public Northwind3Context(DbContextOptions<Northwind3Context> options)
+    public NorthwindContext(DbContextOptions<NorthwindContext> options)
         : base(options)
     {
     }
@@ -75,13 +75,11 @@ public partial class Northwind3Context : DbContext
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
-        optionsBuilder.UseSqlServer("Server=DESKTOP-K9UDAK1;Database=Northwind_3;user=sa;password=Indocyber.100;TrustServerCertificate=True");
+        optionsBuilder.UseSqlServer("Server=(localdb)\\MSSQLLocalDB;Database=Northwind;User Id=sa;Password=Indocyber.100;TrustServerCertificate=True");
     }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        modelBuilder.UseCollation("SQL_Latin1_General_CP1_CI_AS");
-
         modelBuilder.Entity<AlphabeticalListOfProduct>(entity =>
         {
             entity
@@ -626,38 +624,33 @@ public partial class Northwind3Context : DbContext
 
         modelBuilder.Entity<UserAccount>(entity =>
         {
-            entity.HasKey(e => e.Username).HasName("PK_User");
+            entity.HasKey(e => e.Username);
 
             entity.ToTable("UserAccount");
 
-            entity.HasIndex(e => e.Role, "UX_UserAccount_Single_Admin")
-                .IsUnique()
-                .HasFilter("([Role]='Administrator')");
-
             entity.Property(e => e.Username).HasMaxLength(50);
-            entity.Property(e => e.CreatedAt).HasDefaultValueSql("(getdate())", "DF_User_CreatedAt");
+            entity.Property(e => e.CreatedAt)
+                .HasDefaultValueSql("(getdate())", "DF_UserAccount_CreatedAt")
+                .HasColumnType("datetime");
             entity.Property(e => e.CustomerId)
                 .HasMaxLength(5)
-                .IsFixedLength()
-                .HasColumnName("CustomerID");
+                .IsFixedLength();
             entity.Property(e => e.Email).HasMaxLength(255);
-            entity.Property(e => e.EmployeeId).HasColumnName("EmployeeID");
-            entity.Property(e => e.IsActive).HasDefaultValue(true, "DF_User_IsActive");
-            entity.Property(e => e.Password).HasMaxLength(500);
-            entity.Property(e => e.Role)
-                .HasMaxLength(20)
-                .IsUnicode(false);
-            entity.Property(e => e.UpdatedAt).HasDefaultValueSql("(getdate())", "DF_User_UpdatedAt");
+            entity.Property(e => e.IsActive)
+                .HasDefaultValue(true, "DF_UserAccount_isActive")
+                .HasColumnName("isActive");
+            entity.Property(e => e.Role).HasMaxLength(20);
+            entity.Property(e => e.UpdatedAt).HasColumnType("datetime");
 
             entity.HasOne(d => d.Customer).WithMany(p => p.UserAccounts)
                 .HasForeignKey(d => d.CustomerId)
                 .OnDelete(DeleteBehavior.SetNull)
-                .HasConstraintName("FK_User_Customers");
+                .HasConstraintName("FK_UserAccount_Customers");
 
             entity.HasOne(d => d.Employee).WithMany(p => p.UserAccounts)
                 .HasForeignKey(d => d.EmployeeId)
                 .OnDelete(DeleteBehavior.SetNull)
-                .HasConstraintName("FK_User_Employees");
+                .HasConstraintName("FK_UserAccount_Employees");
         });
 
         OnModelCreatingPartial(modelBuilder);

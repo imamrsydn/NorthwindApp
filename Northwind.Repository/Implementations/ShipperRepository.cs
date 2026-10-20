@@ -7,9 +7,9 @@ namespace Northwind.Repository.Implementations
 {
     public class ShipperRepository : IShipperRepository
     {
-        private readonly Northwind3Context _context;
+        private readonly NorthwindContext _context;
 
-        public ShipperRepository(Northwind3Context context)
+        public ShipperRepository(NorthwindContext context)
         {
             _context = context;
         }

@@ -10,6 +10,6 @@ namespace Northwind.ViewModel.UserAccount
         public string? EmployeeName { get; set; }
         public string? CustomerId { get; set; }
         public string? CustomerName { get; set; }
-        public DateTime UpdatedAt { get; set; }
+        public DateTime? UpdatedAt { get; set; }
     }
 }

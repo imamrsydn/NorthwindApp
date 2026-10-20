@@ -104,7 +104,7 @@ namespace Northwind.API
             builder.Services.AddOpenApi();
 
             // Register DbContext
-            builder.Services.AddDbContext<Northwind3Context>(options =>
+            builder.Services.AddDbContext<NorthwindContext>(options =>
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
             // Load MailSettings dari appsettings.json

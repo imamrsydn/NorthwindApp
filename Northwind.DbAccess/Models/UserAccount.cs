@@ -15,15 +15,15 @@ public partial class UserAccount
 
     public string? CustomerId { get; set; }
 
-    public string? Email { get; set; }
+    public string Email { get; set; } = null!;
 
     public bool IsActive { get; set; }
 
-    public int CountLog { get; set; }
+    public short CountLog { get; set; }
 
     public DateTime CreatedAt { get; set; }
 
-    public DateTime UpdatedAt { get; set; }
+    public DateTime? UpdatedAt { get; set; }
 
     public virtual Customer? Customer { get; set; }
 

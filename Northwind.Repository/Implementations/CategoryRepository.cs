@@ -7,9 +7,9 @@ namespace Northwind.Repository.Implementations;
 
 public class CategoryRepository : ICategoryRepository
 {
-    private readonly Northwind3Context _context;
+    private readonly NorthwindContext _context;
 
-    public CategoryRepository(Northwind3Context context)
+    public CategoryRepository(NorthwindContext context)
     {
         _context = context;
     }
