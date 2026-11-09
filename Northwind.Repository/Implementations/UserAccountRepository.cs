@@ -69,6 +69,11 @@ namespace Northwind.Repository.Implementations
                 .FirstOrDefaultAsync(u => u.Username.ToLower() == username.ToLower());
         }
 
+        public async Task CreateAsync(UserAccount account)
+        {
+            await _context.UserAccounts.AddAsync(account);
+        }
+
         public async Task UpdateAsync(UserAccount account)
         {
             _context.UserAccounts.Update(account);

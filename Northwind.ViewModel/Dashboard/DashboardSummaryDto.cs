@@ -6,13 +6,14 @@
         public int ActiveProducts { get; set; }
         public int TotalCustomers { get; set; }
         public int TotalEmployees { get; set; }
-        public int TotalOrders { get; set; }
-        public int PendingOrders { get; set; }
-        public int ShippedOrders { get; set; }
-        public decimal TotalSales { get; set; }
 
-        public List<TopProductDto> TopProducts { get; set; } = new();
-        public List<TopCustomerDto> TopCustomers { get; set; } = new();
-        public List<OverdueOrderDto> OverdueOrders { get; set; } = new();
+        public OrderSummaryDto OrderSummary { get; set; } = new OrderSummaryDto();
+        public OrderSummaryDto LatestOrderSummary { get; set; } = new OrderSummaryDto();
+        public List<MonthlySalesDto> MonthlySales { get; set; } = [];
+        public List<RecentOrderDto> RecentOrders { get; set; } = [];
+        public List<TopProductDto> TopProducts { get; set; } = [];
+        public List<TopCustomerDto> TopCustomers { get; set; } = [];
+        public List<OverdueOrderDto> OverdueOrders { get; set; } = [];
+        public List<SimpleProductDto> LowStockProducts { get; set; } = [];
     }
 }

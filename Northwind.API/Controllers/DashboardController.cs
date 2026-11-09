@@ -6,7 +6,7 @@ namespace Noerthwind.API.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
-    [Authorize(Roles = "SuperAdmin,Employee")] // Akses SuperAdmin & Employee
+    //[Authorize(Roles = "SuperAdmin,Employee")] // Akses SuperAdmin & Employee
     public class DashboardController : ControllerBase
     {
         private readonly IDashboardProvider _dashboardProvider;
@@ -17,9 +17,9 @@ namespace Noerthwind.API.Controllers
         }
 
         [HttpGet("summary")]
-        public async Task<IActionResult> GetSummary()
+        public async Task<IActionResult> GetSummary([FromQuery] DateTime? date, [FromQuery] string? username, [FromQuery] char mode)
         {
-            var result = await _dashboardProvider.GetDashboardSummaryAsync();
+            var result = await _dashboardProvider.GetDashboardSummaryAsync(date, username, mode);
             return Ok(result);
         }
     }

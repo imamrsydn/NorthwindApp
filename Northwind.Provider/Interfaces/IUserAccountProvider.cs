@@ -11,5 +11,6 @@ namespace Northwind.Provider.Interfaces
         Task<ApiResponse<UserAccountDetailDto>> GetAccountDetailAsync(string username);
         Task<ApiResponse<bool>> ToggleUserActiveStatusAsync(UpdateUserStatusDto req);
         Task<ApiResponse<bool>> ResetPasswordAsync(string username);
+        Task<ApiResponse<bool>> CreateUserAccountAsync(CreateUserAccountDto req);
     }
 }

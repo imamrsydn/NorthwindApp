@@ -1,4 +1,5 @@
-﻿using Northwind.Provider.Interfaces;
+﻿using Northwind.DbAccess.Models;
+using Northwind.Provider.Interfaces;
 using Northwind.Repository.Interfaces;
 using Northwind.ViewModel;
 using Northwind.ViewModel.Auth;
@@ -15,6 +16,30 @@ namespace Northwind.Provider.Implementations
         {
             _repo = repo;
             _emailService = emailService;
+        }
+
+        public async Task<ApiResponse<bool>> CreateUserAccountAsync(CreateUserAccountDto req)
+        {
+            // Check if username already exists
+            var existingUser = await _repo.GetAccountDetailAsync(req.Username);
+            if (existingUser != null)
+                return ApiResponse<bool>.FailureResult($"Username '{req.Username}' sudah digunakan.");
+            // Create new user account
+            var newUser = new UserAccount
+            {
+                Username = req.Username,
+                Email = req.Email!,
+                Role = req.Role,
+                IsActive = true,
+                CustomerId = req.CustomerId,
+                EmployeeId = req.EmployeeId,
+                CountLog = 0,
+                CreatedAt = DateTime.UtcNow,
+                Password = BCrypt.Net.BCrypt.HashPassword(req.Password) // Hash the password
+            };
+            await _repo.CreateAsync(newUser);
+            await _repo.SaveChangesAsync();
+            return ApiResponse<bool>.SuccessResult(true, $"Akun '{req.Username}' berhasil dibuat.");
         }
 
         public async Task<ApiResponse<List<UserAccountListDto>>> GetAllAccountsAsync(string? username, string? email, bool? isActive)

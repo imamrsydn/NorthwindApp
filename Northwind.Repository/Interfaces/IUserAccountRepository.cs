@@ -8,6 +8,7 @@ namespace Northwind.Repository.Interfaces
         Task<List<UserAccount>> GetAllAccountsAsync(string? username, string? email, bool? isActive);
         Task<(List<UserAccount> Items, int TotalCount)> GetPagedAsync(UserAccountFilterDto filter);
         Task<UserAccount?> GetAccountDetailAsync(string username);
+        Task CreateAsync(UserAccount account);
         Task UpdateAsync(UserAccount account);
         Task SaveChangesAsync();
     }

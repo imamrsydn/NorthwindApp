@@ -1,4 +1,5 @@
 ﻿using Northwind.DbAccess.Models;
+using Northwind.ViewModel.Dashboard;
 
 namespace Northwind.Repository.Interfaces
 {
@@ -8,12 +9,17 @@ namespace Northwind.Repository.Interfaces
         Task<int> GetActiveProductsAsync();
         Task<int> GetTotalCustomersAsync();
         Task<int> GetTotalEmployeesAsync();
-        Task<int> GetTotalOrdersAsync();
-        Task<int> GetPendingOrdersAsync();
-        Task<int> GetShippedOrdersAsync();
-        Task<decimal> GetTotalSalesAsync();
-        Task<List<Tuple<int, string, int, decimal>>> GetTopProductsAsync(int limit);
-        Task<List<Tuple<string, string, int, decimal>>> GetTopCustomersAsync(int limit);
-        Task<List<Order>> GetOverdueOrdersAsync();
+        Task<int> GetTotalOrdersAsync(DateTime? date, string? customerId, int employeeId, char mode);
+        Task<int> GetPendingOrdersAsync(DateTime? date, string? customerId, int employeeId, char mode);
+        Task<int> GetShippedOrdersAsync(DateTime? date, string? customerId, int employeeId, char mode);
+        Task<decimal> GetTotalSalesAsync(DateTime? date, string? customerId, int employeeId, char mode);
+        Task<int> GetTotalOverdueOrderAsync(DateTime? date, string? customerId, int employeeId, char mode);
+        Task<List<Tuple<int, string, int, decimal>>> GetTopProductsAsync(int limit, DateTime? date, char mode);
+        Task<List<Tuple<string, string, int, decimal>>> GetTopCustomersAsync(int limit, DateTime? date, char mode);
+        Task<List<Order>> GetOverdueOrdersAsync(DateTime? date, string? customerId, int employeeId, char mode);
+        Task<List<MonthlySalesDto>> GetMonthlySalesAsync(DateTime? date, string? customerId, int employeeId, char mode);
+        Task<List<RecentOrderDto>> GetRecentOrder();
+        Task<List<SimpleProductDto>> GetLowStockProductsAsnc();
+        Task<OrderSummaryDto> GetOrderSummaryAsync(DateTime? date, int employeeId, string? customerId, char mode);
     }
 }

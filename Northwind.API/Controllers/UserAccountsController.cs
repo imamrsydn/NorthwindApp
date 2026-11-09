@@ -7,7 +7,7 @@ namespace Noerthwind.API.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
-    [Authorize(Roles = "SuperAdmin,Employee")] // SuperAdmin & Employee dapat mengakses
+    //[Authorize(Roles = "SuperAdmin,Employee")] // SuperAdmin & Employee dapat mengakses
     public class UserAccountsController : ControllerBase
     {
         private readonly IUserAccountProvider _userAccountProvider;
@@ -54,6 +54,13 @@ namespace Noerthwind.API.Controllers
         public async Task<IActionResult> ResetPassword(string username)
         {
             var res = await _userAccountProvider.ResetPasswordAsync(username);
+            return res.Success ? Ok(res) : BadRequest(res);
+        }
+
+        [HttpPost()]
+        public async Task<IActionResult> Create([FromBody] CreateUserAccountDto req)
+        {
+            var res = await _userAccountProvider.CreateUserAccountAsync(req);
             return res.Success ? Ok(res) : BadRequest(res);
         }
     }

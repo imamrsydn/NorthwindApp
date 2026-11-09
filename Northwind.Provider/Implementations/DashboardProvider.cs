@@ -8,18 +8,32 @@ namespace Northwind.Provider.Implementations
     public class DashboardProvider : IDashboardProvider
     {
         private readonly IDashboardRepository _dashboardRepository;
+        private readonly IUserRepository _userRepository;
 
-        public DashboardProvider(IDashboardRepository dashboardRepository)
+        public DashboardProvider(IDashboardRepository dashboardRepository, IUserRepository userRepository)
         {
             _dashboardRepository = dashboardRepository;
+            _userRepository = userRepository;
         }
 
-        public async Task<ApiResponse<DashboardSummaryDto>> GetDashboardSummaryAsync()
+        public async Task<ApiResponse<DashboardSummaryDto>> GetDashboardSummaryAsync(DateTime? date, string? username, char mode)
         {
-            var topProdData = await _dashboardRepository.GetTopProductsAsync(5);
-            var topCustData = await _dashboardRepository.GetTopCustomersAsync(5);
-            var overdueData = await _dashboardRepository.GetOverdueOrdersAsync();
+            DateTime? latestDate;
+            if (date.HasValue)
+            {
+                latestDate = date.Value.AddMonths(-1);
+            }
+            else
+            {
+                latestDate = null;
+            }
 
+            var user = await _userRepository.GetByUsernameAsync(username ?? "Administrator");
+            var topProdData = await _dashboardRepository.GetTopProductsAsync(5, date, mode);
+            var topCustData = await _dashboardRepository.GetTopCustomersAsync(5, date, mode);
+            var overdueData = await _dashboardRepository.GetOverdueOrdersAsync(date, user?.CustomerId, user?.EmployeeId ?? 0, mode);
+            var orderSummary = await _dashboardRepository.GetOrderSummaryAsync(date, user?.EmployeeId ?? 0, user?.CustomerId, mode);
+            var latestOrderSummary = await _dashboardRepository.GetOrderSummaryAsync(latestDate, user?.EmployeeId ?? 0, user?.CustomerId, mode);
             var today = DateTime.UtcNow;
 
             var summary = new DashboardSummaryDto
@@ -28,10 +42,11 @@ namespace Northwind.Provider.Implementations
                 ActiveProducts = await _dashboardRepository.GetActiveProductsAsync(),
                 TotalCustomers = await _dashboardRepository.GetTotalCustomersAsync(),
                 TotalEmployees = await _dashboardRepository.GetTotalEmployeesAsync(),
-                TotalOrders = await _dashboardRepository.GetTotalOrdersAsync(),
-                PendingOrders = await _dashboardRepository.GetPendingOrdersAsync(),
-                ShippedOrders = await _dashboardRepository.GetShippedOrdersAsync(),
-                TotalSales = Math.Round(await _dashboardRepository.GetTotalSalesAsync(), 2),
+
+                OrderSummary = orderSummary,
+                LatestOrderSummary = latestOrderSummary,
+                MonthlySales = await _dashboardRepository.GetMonthlySalesAsync(date, user?.CustomerId, user?.EmployeeId ?? 0, mode),
+                RecentOrders = await _dashboardRepository.GetRecentOrder(),
                 TopProducts = topProdData.Select(x => new TopProductDto
                 {
                     ProductId = x.Item1,
@@ -53,7 +68,8 @@ namespace Northwind.Provider.Implementations
                     OrderDate = o.OrderDate,
                     RequiredDate = o.RequiredDate,
                     DaysOverdue = o.RequiredDate.HasValue ? (today - o.RequiredDate.Value).Days : 0
-                }).ToList()
+                }).ToList(),
+                LowStockProducts = await _dashboardRepository.GetLowStockProductsAsnc()
             };
 
             return ApiResponse<DashboardSummaryDto>.SuccessResult(summary);
