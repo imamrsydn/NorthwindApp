@@ -14,5 +14,6 @@ namespace Northwind.Repository.Interfaces
         Task UpdateAsync(Customer customer);
         Task DeleteAsync(Customer customer);
         Task SaveChangesAsync();
+        Task<List<string>> GetCountry();
     }
 }

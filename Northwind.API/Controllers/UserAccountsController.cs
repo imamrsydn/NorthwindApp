@@ -25,9 +25,9 @@ namespace Noerthwind.API.Controllers
             return Ok(res);
         }
 
-        [HttpPost("paged")]
+        [HttpGet("paged")]
         [Authorize(Roles = "SuperAdmin")]
-        public async Task<IActionResult> GetPaged([FromBody] UserAccountFilterDto filter)
+        public async Task<IActionResult> GetPaged([FromQuery] UserAccountFilterDto filter)
         {
             var res = await _userAccountProvider.GetPagedAccountsAsync(filter);
             return Ok(res);

@@ -27,8 +27,8 @@ namespace Noerthwind.API.Controllers
             return Ok(result);
         }
 
-        [HttpPost("paged")]
-        public async Task<IActionResult> GetPaged([FromBody] CustomerFilterDto filter)
+        [HttpGet("paged")]
+        public async Task<IActionResult> GetPaged([FromQuery] CustomerFilterDto filter)
         {
             var result = await _customerProvider.GetPagedCustomersAsync(filter);
             return Ok(result);
@@ -67,6 +67,14 @@ namespace Noerthwind.API.Controllers
         {
             var result = await _customerProvider.DeleteCustomerAsync(id);
             if (!result.Success) return BadRequest(result);
+            return Ok(result);
+        }
+
+        [HttpGet("country")]
+        public async Task<IActionResult> GetCountry()
+        {
+            var result = await _customerProvider.ListCountry();
+            if (!result.Success) return NotFound(result);
             return Ok(result);
         }
     }

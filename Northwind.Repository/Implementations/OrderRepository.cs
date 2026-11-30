@@ -71,7 +71,7 @@ namespace Northwind.Repository.Implementations
                 query = query.Where(o => o.OrderDate >= filter.StartDate.Value);
 
             if (filter.EndDate.HasValue)
-                query = query.Where(o => o.OrderDate <= filter.EndDate.Value);
+                query = query.Where(o => o.OrderDate <= filter.EndDate.Value.AddHours(23).AddMinutes(59).AddSeconds(59).AddMilliseconds(99));
 
             int totalCount = await query.CountAsync();
 

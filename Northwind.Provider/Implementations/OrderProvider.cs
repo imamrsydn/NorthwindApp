@@ -121,8 +121,8 @@ namespace Northwind.Provider.Implementations
             {
                 CustomerId = request.CustomerId.ToUpper(),
                 EmployeeId = request.EmployeeId,
-                OrderDate = DateTime.UtcNow,
-                RequiredDate = request.RequiredDate,
+                OrderDate = request.OrderDate ?? DateTime.UtcNow,
+                RequiredDate = request.RequiredDate ?? (request.OrderDate ?? DateTime.UtcNow).AddDays(10),
                 ShipVia = request.ShipVia,
                 Freight = request.Freight ?? 0,
                 ShipName = request.ShipName,

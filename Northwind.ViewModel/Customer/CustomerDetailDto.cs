@@ -19,6 +19,7 @@
         public DateTime? ShippedDate { get; set; }
         public decimal TotalAmount { get; set; }
         public int TotalItems { get; set; }
+        public string Status => ShippedDate.HasValue ? "Shipped" : "Pending";
     }
 
     public class CustomerStatisticDto

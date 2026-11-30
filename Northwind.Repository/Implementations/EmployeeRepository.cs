@@ -137,5 +137,14 @@ namespace Northwind.Repository.Implementations
         {
             await _context.SaveChangesAsync();
         }
+
+        public async Task<List<string>> GetTitle()
+        {
+            return await _context.Employees
+                .Where(c => c.Title != null) // opsional: buang yang null
+                .Select(c => c.Title!)
+                .Distinct()
+                .ToListAsync();
+        }
     }
 }

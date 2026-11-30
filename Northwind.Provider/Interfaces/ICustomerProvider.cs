@@ -12,4 +12,5 @@ public interface ICustomerProvider
     Task<ApiResponse<CustomerResponseDto>> CreateCustomerAsync(CreateCustomerDto request);
     Task<ApiResponse<CustomerResponseDto>> UpdateCustomerAsync(UpdateCustomerDto request);
     Task<ApiResponse<bool>> DeleteCustomerAsync(string customerId);
+    Task<ApiResponse<List<string>>> ListCountry();
 }

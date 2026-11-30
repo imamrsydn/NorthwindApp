@@ -1,4 +1,5 @@
-﻿using Northwind.Provider.Interfaces;
+﻿using Northwind.DbAccess.Models;
+using Northwind.Provider.Interfaces;
 using Northwind.Repository.Interfaces;
 using Northwind.ViewModel.Auth;
 using Northwind.ViewModel.Dashboard;
@@ -40,7 +41,7 @@ namespace Northwind.Provider.Implementations
             {
                 TotalProducts = await _dashboardRepository.GetTotalProductsAsync(),
                 ActiveProducts = await _dashboardRepository.GetActiveProductsAsync(),
-                TotalCustomers = await _dashboardRepository.GetTotalCustomersAsync(),
+                TotalActiveCustomers = await _dashboardRepository.GetTotalActiveCustomersAsync(date),
                 TotalEmployees = await _dashboardRepository.GetTotalEmployeesAsync(),
 
                 OrderSummary = orderSummary,
@@ -74,5 +75,35 @@ namespace Northwind.Provider.Implementations
 
             return ApiResponse<DashboardSummaryDto>.SuccessResult(summary);
         }
+
+        private static string CustomerCategory(Customer c, List<string> top10IdsIn3Months)
+        {
+            if (c.Orders == null || c.Orders.Count == 0)
+                return "Never Purchased";
+
+            var lastOrderDate = c.Orders.Max(o => o.OrderDate);
+            var threeMonthsAgo = DateTime.UtcNow.AddMonths(-3);
+
+            if (lastOrderDate == null || lastOrderDate <= threeMonthsAgo)
+                return "InActive";
+
+            var ordersIn3Months = c.Orders.Where(o => o.OrderDate >= threeMonthsAgo).ToList();
+            decimal totalSpent3Months = ordersIn3Months
+                .SelectMany(o => o.OrderDetails)
+                .Sum(od => od.UnitPrice * od.Quantity * (decimal)(1 - od.Discount));
+
+            decimal avgMonthly = totalSpent3Months / 3;
+
+            // Rule VIP: Rata-rata Total Transaksi >= $2000/bulan ATAU Top 10 customer
+            if (avgMonthly >= 2000 || top10IdsIn3Months.Contains(c.CustomerId))
+                return "VIP";
+
+            // Rule Distributor: Min 2 transaksi dalam 3 bulan terakhir & avg/bulan antara $500 - $1000
+            if (ordersIn3Months.Count >= 2 && avgMonthly >= 500 && avgMonthly <= 1000)
+                return "Distributor";
+
+            return "Regular";
+        }
+
     }
 }

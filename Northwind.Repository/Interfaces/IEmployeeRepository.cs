@@ -14,5 +14,6 @@ namespace Northwind.Repository.Interfaces
         Task DeleteAsync(Employee employee);
         Task AssignTerritoriesAsync(int employeeId, List<string> territoryIds);
         Task SaveChangesAsync();
+        Task<List<string>> GetTitle();
     }
 }

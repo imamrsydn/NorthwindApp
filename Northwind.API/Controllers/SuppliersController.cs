@@ -24,8 +24,8 @@ namespace Noerthwind.API.Controllers
             return Ok(result);
         }
 
-        [HttpPost("paged")]
-        public async Task<IActionResult> GetPaged([FromBody] SupplierFilterDto filter)
+        [HttpGet("paged")]
+        public async Task<IActionResult> GetPaged([FromQuery] SupplierFilterDto filter)
         {
             var result = await _supplierProvider.GetPagedSuppliersAsync(filter);
             return Ok(result);

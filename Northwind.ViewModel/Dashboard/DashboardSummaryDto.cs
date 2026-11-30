@@ -4,7 +4,7 @@
     {
         public int TotalProducts { get; set; }
         public int ActiveProducts { get; set; }
-        public int TotalCustomers { get; set; }
+        public int TotalActiveCustomers { get; set; }
         public int TotalEmployees { get; set; }
 
         public OrderSummaryDto OrderSummary { get; set; } = new OrderSummaryDto();

@@ -20,8 +20,8 @@ namespace Noerthwind.API.Controllers
         [HttpGet]
         public async Task<IActionResult> GetAll() => Ok(await _shipperProvider.GetAllShippersAsync());
 
-        [HttpPost("paged")]
-        public async Task<IActionResult> GetPaged([FromBody] ShipperFilterDto filter)
+        [HttpGet("paged")]
+        public async Task<IActionResult> GetPaged([FromQuery] ShipperFilterDto filter)
         {
             var result = await _shipperProvider.GetPagedShippersAsync(filter);
             return Ok(result);

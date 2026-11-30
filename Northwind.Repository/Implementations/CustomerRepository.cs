@@ -113,5 +113,14 @@ namespace Northwind.Repository.Implementations
         {
             await _context.SaveChangesAsync();
         }
+
+        public async Task<List<string>> GetCountry()
+        {
+            return await _context.Customers
+                .Where(c => c.Country != null) // opsional: buang yang null
+                .Select(c => c.Country!)
+                .Distinct()
+                .ToListAsync();
+        }
     }
 }

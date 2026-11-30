@@ -13,5 +13,6 @@ namespace Northwind.Provider.Interfaces
         Task<ApiResponse<EmployeeResponseDto>> UpdateEmployeeAsync(UpdateEmployeeDto request);
         Task<ApiResponse<bool>> DeleteEmployeeAsync(int id);
         Task<ApiResponse<bool>> AssignTerritoriesAsync(AssignTerritoriesDto request);
+        Task<ApiResponse<List<string>>> ListTitle();
     }
 }

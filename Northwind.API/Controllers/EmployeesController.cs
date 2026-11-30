@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Northwind.Provider.Implementations;
 using Northwind.Provider.Interfaces;
 using Northwind.ViewModel.Employee;
 
@@ -27,8 +28,8 @@ namespace Noerthwind.API.Controllers
             return Ok(result);
         }
 
-        [HttpPost("paged")]
-        public async Task<IActionResult> GetPaged([FromBody] EmployeeFilterDto filter)
+        [HttpGet("paged")]
+        public async Task<IActionResult> GetPaged([FromQuery] EmployeeFilterDto filter)
         {
             var result = await _employeeProvider.GetPagedEmployeesAsync(filter);
             return Ok(result);
@@ -74,6 +75,14 @@ namespace Noerthwind.API.Controllers
         {
             var result = await _employeeProvider.AssignTerritoriesAsync(request);
             if (!result.Success) return BadRequest(result);
+            return Ok(result);
+        }
+
+        [HttpGet("title")]
+        public async Task<IActionResult> GetTitle()
+        {
+            var result = await _employeeProvider.ListTitle();
+            if (!result.Success) return NotFound(result);
             return Ok(result);
         }
     }

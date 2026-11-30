@@ -183,6 +183,12 @@ namespace Northwind.Provider.Implementations
             return "Regular";
         }
 
+        public async Task<ApiResponse<List<string>>> ListCountry()
+        {
+            var country = await _customerRepository.GetCountry();
+            return ApiResponse<List<string>>.SuccessResult(country);
+        }
+
         private static CustomerResponseDto MapToResponseDto(Customer c) => new()
         {
             CustomerId = c.CustomerId,

@@ -1,5 +1,6 @@
 ﻿using Northwind.DbAccess.Models;
 using Northwind.Provider.Interfaces;
+using Northwind.Repository.Implementations;
 using Northwind.Repository.Interfaces;
 using Northwind.ViewModel;
 using Northwind.ViewModel.Auth;
@@ -40,7 +41,7 @@ namespace Northwind.Provider.Implementations
             var emp = await _employeeRepository.GetByIdAsync(id);
             if (emp == null)
                 return ApiResponse<EmployeeDetailDto>.FailureResult("Employee tidak ditemukan.");
-            var u = emp.UserAccounts.FirstOrDefault();
+            var u = emp.UserAccounts?.FirstOrDefault();
 
             var detail = new EmployeeDetailDto
             {
@@ -94,7 +95,7 @@ namespace Northwind.Provider.Implementations
                     ShipCountry = o.ShipCountry,
                     TotalAmount = o.OrderDetails.Sum(od => od.UnitPrice * od.Quantity * (decimal)(1 - od.Discount))
                 }).ToList() ?? [],
-                UserAccounts = emp.UserAccounts != null ? new UserAccountDetailDto
+                UserAccounts = u != null ? new UserAccountDetailDto
                 {
                     Username = u!.Username,
                     Email = u.Email,
@@ -194,6 +195,12 @@ namespace Northwind.Provider.Implementations
             await _employeeRepository.SaveChangesAsync();
 
             return ApiResponse<bool>.SuccessResult(true, "Mapping Territory untuk Employee berhasil diperbarui.");
+        }
+
+        public async Task<ApiResponse<List<string>>> ListTitle()
+        {
+            var title = await _employeeRepository.GetTitle();
+            return ApiResponse<List<string>>.SuccessResult(title);
         }
 
         private static EmployeeResponseDto MapToResponseDto(Employee emp) => new()

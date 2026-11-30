@@ -38,8 +38,8 @@ public class OrdersController : ControllerBase
         return Ok(result);
     }
 
-    [HttpPost("paged")]
-    public async Task<IActionResult> GetPaged([FromBody] OrderFilterDto filter)
+    [HttpGet("paged")]
+    public async Task<IActionResult> GetPaged([FromQuery] OrderFilterDto filter)
     {
         var userRole = User.FindFirstValue(ClaimTypes.Role);
         var currentCustomerId = User.FindFirstValue("CustomerId");

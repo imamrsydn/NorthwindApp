@@ -16,7 +16,16 @@ namespace Northwind.Repository.Implementations
 
         public async Task<int> GetTotalProductsAsync() => await _context.Products.CountAsync();
         public async Task<int> GetActiveProductsAsync() => await _context.Products.CountAsync(p => !p.Discontinued);
-        public async Task<int> GetTotalCustomersAsync() => await _context.Customers.CountAsync();
+        public async Task<int> GetTotalActiveCustomersAsync(DateTime? date)
+        {
+            var refDate = date ?? DateTime.UtcNow;
+            var threeMonthsAgo = refDate.AddMonths(-3);
+
+            return await _context.Customers
+                .Include(c => c.Orders)
+                .Where(c => c.Orders.Any(o => o.OrderDate >= threeMonthsAgo))
+                .CountAsync();
+        }
         public async Task<int> GetTotalEmployeesAsync() => await _context.Employees.CountAsync();
         public async Task<int> GetTotalOrdersAsync(DateTime? date, string? customerId, int employeeId, char mode)
         {

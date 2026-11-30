@@ -17,15 +17,15 @@ namespace Noerthwind.API.Controllers
             _productProvider = productProvider;
         }
 
-        [HttpPost("GetAll")]
-        public async Task<IActionResult> GetAll([FromBody] ProductFilterDto filter)
+        [HttpGet("GetAll")]
+        public async Task<IActionResult> GetAll([FromQuery] ProductFilterDto filter)
         {
             var result = await _productProvider.GetAllProductsAsync(filter.CategoryId, filter.SupplierId, filter.Discontinued, filter.ReadyToOrder);
             return Ok(result);
         }
 
-        [HttpPost("paged")]
-        public async Task<IActionResult> GetPaged([FromBody] ProductFilterDto filter)
+        [HttpGet("paged")]
+        public async Task<IActionResult> GetPaged([FromQuery] ProductFilterDto filter)
         {
             var result = await _productProvider.GetPagedProductsAsync(filter);
             return Ok(result);

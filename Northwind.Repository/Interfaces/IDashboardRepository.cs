@@ -7,7 +7,7 @@ namespace Northwind.Repository.Interfaces
     {
         Task<int> GetTotalProductsAsync();
         Task<int> GetActiveProductsAsync();
-        Task<int> GetTotalCustomersAsync();
+        Task<int> GetTotalActiveCustomersAsync(DateTime? date);
         Task<int> GetTotalEmployeesAsync();
         Task<int> GetTotalOrdersAsync(DateTime? date, string? customerId, int employeeId, char mode);
         Task<int> GetPendingOrdersAsync(DateTime? date, string? customerId, int employeeId, char mode);
