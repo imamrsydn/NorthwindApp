@@ -180,18 +180,18 @@ namespace Northwind.Repository.Implementations
                 {
                     // Rentang 1 tahun penuh berdasarkan tahun dari date
                     startDate = new DateTime(date.Value.Year, 1, 1);
-                    endDate = startDate.AddYears(1);
+                    endDate = startDate.AddYears(1).AddHours(23).AddMinutes(59).AddSeconds(59);
                 }
                 else if (char.ToUpper(mode) == 'M')
                 {
                     // Rentang 1 bulan penuh berdasarkan bulan & tahun dari date
                     startDate = new DateTime(date.Value.Year, date.Value.Month, 1);
-                    endDate = startDate.AddMonths(1);
+                    endDate = startDate.AddMonths(1).AddHours(23).AddMinutes(59).AddSeconds(59);
                 }
                 else
                 {
                     startDate = DateTime.MinValue;
-                    endDate = DateTime.UtcNow;
+                    endDate = DateTime.UtcNow.AddHours(23).AddMinutes(59).AddSeconds(59);
                 }
 
                 query = query.Where(o => o.OrderDate >= startDate && o.OrderDate < endDate);

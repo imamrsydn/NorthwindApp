@@ -86,7 +86,9 @@ namespace Northwind.Repository.Implementations
 
         public async Task<Order?> GetByIdAsync(int id)
         {
-            return await _context.Orders.FirstOrDefaultAsync(o => o.OrderId == id);
+            return await _context.Orders
+                .Include(o => o.OrderDetails)
+                .FirstOrDefaultAsync(o => o.OrderId == id);
         }
 
         public async Task<Order?> GetByIdWithDetailsAsync(int id)
@@ -113,6 +115,7 @@ namespace Northwind.Repository.Implementations
 
         public async Task DeleteAsync(Order order)
         {
+            _context.OrderDetails.RemoveRange(order.OrderDetails);
             _context.Orders.Remove(order);
             await Task.CompletedTask;
         }
