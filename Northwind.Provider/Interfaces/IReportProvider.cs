@@ -5,6 +5,6 @@ namespace Northwind.Provider.Interfaces
 {
     public interface IReportProvider
     {
-        Task<ApiResponse<List<SalesReportDto>>> GetSalesByGroupAsync(string groupBy, int? year, DateTime start, DateTime end);
+        Task<ApiResponse<List<SalesReportDto>>> GetSalesByGroupAsync(ReportRequestDto request);
     }
 }

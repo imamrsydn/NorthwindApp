@@ -2,7 +2,7 @@
 {
     public interface IReportRepository
     {
-        Task<List<Tuple<string, int, decimal>>> GetSalesByMonthAsync(int year);
+        Task<List<Tuple<string, int, decimal>>> GetSalesByMonthAsync(DateTime start, DateTime end);
         Task<List<Tuple<string, int, decimal>>> GetSalesByProductAsync(DateTime start, DateTime end);
         Task<List<Tuple<string, int, decimal>>> GetSalesByCategoryAsync(DateTime start, DateTime end);
         Task<List<Tuple<string, int, decimal>>> GetSalesByCustomerAsync(DateTime start, DateTime end);

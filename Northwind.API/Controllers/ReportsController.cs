@@ -21,7 +21,7 @@ namespace Noerthwind.API.Controllers
         [HttpGet("sales")]
         public async Task<IActionResult> GetSalesReport([FromQuery] ReportRequestDto request)
         {
-            var result = await _reportProvider.GetSalesByGroupAsync(request.GroupBy, request.Year, request.StartDate, request.EndDate);
+            var result = await _reportProvider.GetSalesByGroupAsync(request);
             return Ok(result);
         }
     }

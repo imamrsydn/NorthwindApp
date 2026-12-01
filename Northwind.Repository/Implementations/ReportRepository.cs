@@ -10,22 +10,28 @@ namespace Northwind.Repository.Implementations
 
         public ReportRepository(NorthwindContext context) { _context = context; }
 
-        public async Task<List<Tuple<string, int, decimal>>> GetSalesByMonthAsync(int year)
+        public async Task<List<Tuple<string, int, decimal>>> GetSalesByMonthAsync(DateTime start, DateTime end)
         {
             var data = await _context.Orders
-                .Where(o => o.OrderDate.HasValue && o.OrderDate.Value.Year == year)
-                .Include(o => o.OrderDetails)
-                .GroupBy(o => o.OrderDate!.Value.Month)
-                .Select(g => new
-                {
-                    Month = g.Key,
-                    OrderCount = g.Count(),
-                    TotalSales = g.SelectMany(o => o.OrderDetails).Sum(od => od.UnitPrice * od.Quantity * (decimal)(1 - od.Discount))
-                })
-                .OrderBy(x => x.Month)
-                .ToListAsync();
+            .Where(o => o.OrderDate >= start && o.OrderDate <= end)
+            .GroupBy(o => new
+            {
+                Year = o.OrderDate!.Value.Year,
+                Month = o.OrderDate!.Value.Month
+            })
+            .Select(g => new
+            {
+                Year = g.Key.Year,
+                Month = g.Key.Month,
+                OrderCount = g.Count(),
+                TotalSales = g.SelectMany(o => o.OrderDetails)
+                    .Sum(od => od.UnitPrice * od.Quantity * (decimal)(1 - od.Discount))
+            })
+            .OrderBy(x => x.Year)
+            .ThenBy(x => x.Month)
+            .ToListAsync();
 
-            return data.Select(x => Tuple.Create($"Month-{x.Month}", x.OrderCount, x.TotalSales)).ToList();
+            return data.Select(x => Tuple.Create($"{x.Year}-{x.Month}", x.OrderCount, x.TotalSales)).ToList();
         }
 
         public async Task<List<Tuple<string, int, decimal>>> GetSalesByProductAsync(DateTime start, DateTime end)
@@ -38,7 +44,7 @@ namespace Northwind.Repository.Implementations
                 .Select(g => new
                 {
                     ProductName = g.Key,
-                    OrderCount = g.Count(),
+                    OrderCount = g.Sum(od => od.Quantity),
                     TotalSales = g.Sum(od => od.UnitPrice * od.Quantity * (decimal)(1 - od.Discount))
                 })
                 .OrderByDescending(x => x.TotalSales)
@@ -57,7 +63,7 @@ namespace Northwind.Repository.Implementations
                 .Select(g => new
                 {
                     CategoryName = g.Key,
-                    OrderCount = g.Count(),
+                    OrderCount = g.Sum(od => od.Quantity),
                     TotalSales = g.Sum(od => od.UnitPrice * od.Quantity * (decimal)(1 - od.Discount))
                 })
                 .OrderByDescending(x => x.TotalSales)

@@ -11,16 +11,16 @@ namespace Northwind.Provider.Implementations
 
         public ReportProvider(IReportRepository repo) { _repo = repo; }
 
-        public async Task<ApiResponse<List<SalesReportDto>>> GetSalesByGroupAsync(string groupBy, int? year, DateTime start, DateTime end)
+        public async Task<ApiResponse<List<SalesReportDto>>> GetSalesByGroupAsync(ReportRequestDto request)
         {
-            List<Tuple<string, int, decimal>> data = groupBy.ToLower() switch
+            List<Tuple<string, int, decimal>> data = request.GroupBy.ToLower() switch
             {
-                "bymonth" => await _repo.GetSalesByMonthAsync(year ?? DateTime.UtcNow.Year),
-                "byproduct" => await _repo.GetSalesByProductAsync(start, end),
-                "bycategory" => await _repo.GetSalesByCategoryAsync(start, end),
-                "bycustomer" => await _repo.GetSalesByCustomerAsync(start, end),
-                "byemployee" => await _repo.GetSalesByEmployeeAsync(start, end),
-                _ => await _repo.GetSalesByMonthAsync(DateTime.UtcNow.Year)
+                "bymonth" => await _repo.GetSalesByMonthAsync(request.StartDate, request.EndDate),
+                "byproduct" => await _repo.GetSalesByProductAsync(request.StartDate, request.EndDate),
+                "bycategory" => await _repo.GetSalesByCategoryAsync(request.StartDate, request.EndDate),
+                "bycustomer" => await _repo.GetSalesByCustomerAsync(request.StartDate, request.EndDate),
+                "byemployee" => await _repo.GetSalesByEmployeeAsync(request.StartDate, request.EndDate),
+                _ => await _repo.GetSalesByMonthAsync(request.StartDate, request.EndDate)
             };
 
             var res = data.Select(x => new SalesReportDto
