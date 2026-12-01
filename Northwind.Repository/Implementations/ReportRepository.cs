@@ -28,10 +28,12 @@ namespace Northwind.Repository.Implementations
             return data.Select(x => Tuple.Create($"Month-{x.Month}", x.OrderCount, x.TotalSales)).ToList();
         }
 
-        public async Task<List<Tuple<string, int, decimal>>> GetSalesByProductAsync()
+        public async Task<List<Tuple<string, int, decimal>>> GetSalesByProductAsync(DateTime start, DateTime end)
         {
             var data = await _context.OrderDetails
                 .Include(od => od.Product)
+                .Include(od => od.Order)
+                .Where(o => o.Order.OrderDate >= start && o.Order.OrderDate <= end)
                 .GroupBy(od => od.Product.ProductName)
                 .Select(g => new
                 {
@@ -45,10 +47,12 @@ namespace Northwind.Repository.Implementations
             return data.Select(x => Tuple.Create(x.ProductName, x.OrderCount, x.TotalSales)).ToList();
         }
 
-        public async Task<List<Tuple<string, int, decimal>>> GetSalesByCategoryAsync()
+        public async Task<List<Tuple<string, int, decimal>>> GetSalesByCategoryAsync(DateTime start, DateTime end)
         {
             var data = await _context.OrderDetails
                 .Include(od => od.Product).ThenInclude(p => p.Category)
+                .Include(od => od.Order)
+                .Where(o => o.Order.OrderDate >= start && o.Order.OrderDate <= end)
                 .GroupBy(od => od.Product.Category.CategoryName)
                 .Select(g => new
                 {
@@ -62,10 +66,10 @@ namespace Northwind.Repository.Implementations
             return data.Select(x => Tuple.Create(x.CategoryName, x.OrderCount, x.TotalSales)).ToList();
         }
 
-        public async Task<List<Tuple<string, int, decimal>>> GetSalesByCustomerAsync()
+        public async Task<List<Tuple<string, int, decimal>>> GetSalesByCustomerAsync(DateTime start, DateTime end)
         {
             var data = await _context.Orders
-                .Where(o => o.CustomerId != null)
+                .Where(o => o.CustomerId != null && o.OrderDate >= start && o.OrderDate <= end)
                 .Include(o => o.Customer)
                 .Include(o => o.OrderDetails)
                 .GroupBy(o => o.Customer.CompanyName)
@@ -81,10 +85,10 @@ namespace Northwind.Repository.Implementations
             return data.Select(x => Tuple.Create(x.CompanyName, x.OrderCount, x.TotalSales)).ToList();
         }
 
-        public async Task<List<Tuple<string, int, decimal>>> GetSalesByEmployeeAsync()
+        public async Task<List<Tuple<string, int, decimal>>> GetSalesByEmployeeAsync(DateTime start, DateTime end)
         {
             var data = await _context.Orders
-                .Where(o => o.EmployeeId != null)
+                .Where(o => o.EmployeeId != null && o.OrderDate >= start && o.OrderDate <= end)
                 .Include(o => o.Employee)
                 .Include(o => o.OrderDetails)
                 .GroupBy(o => o.Employee.FirstName + " " + o.Employee.LastName)
